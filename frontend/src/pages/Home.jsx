@@ -43,12 +43,12 @@ const BASE = import.meta.env.BASE_URL || '/'
 
 // Real match photographs (Wikimedia Commons, CC licences — credited on the page)
 const PLAYER_PHOTOS = {
-  'sachin-tendulkar': `${BASE}photos/sachin-avatar.jpg`,
-  'virat-kohli': `${BASE}photos/kohli-avatar.jpg`,
-  'jacques-kallis': `${BASE}photos/kallis-avatar.jpg`,
-  'ricky-ponting': `${BASE}photos/ponting-avatar.jpg`,
-  'kumar-sangakkara': `${BASE}photos/sangakkara-avatar.jpg`,
-  'brian-lara': `${BASE}photos/lara-avatar.jpg`,
+  'sachin-tendulkar': `${BASE}photos/sachin-avatar.jpg?v=2`,
+  'virat-kohli': `${BASE}photos/kohli-avatar.jpg?v=2`,
+  'jacques-kallis': `${BASE}photos/kallis-avatar.jpg?v=2`,
+  'ricky-ponting': `${BASE}photos/ponting-avatar.jpg?v=2`,
+  'kumar-sangakkara': `${BASE}photos/sangakkara-avatar.jpg?v=2`,
+  'brian-lara': `${BASE}photos/lara-avatar.jpg?v=2`,
 }
 const photoOf = (legend) => PLAYER_PHOTOS[legend.id] || legend.image
 
@@ -740,7 +740,7 @@ export default function Home() {
                     1
                   </span>
                   <img
-                    src={`${BASE}photos/sachin-walk.jpg`}
+                    src={`${BASE}photos/sachin-walk.jpg?v=2`}
                     alt="Sachin Tendulkar walking out to bat in Test whites"
                     className="relative mb-6 h-80 w-full rounded-2xl object-cover object-top"
                     loading="lazy"

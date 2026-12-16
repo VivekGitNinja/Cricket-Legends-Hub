@@ -27,16 +27,19 @@ export default {
           900: '#021b30',
           950: '#010c17',
         },
-        // Sky-blue accent (#539AC1 family)
+        // Floodlight gold — real amber (was remapped to sky blue, which
+        // turned every gold accent on the site blue)
         amber: {
-          50: '#eaf4fb',
-          100: '#d9eaf6',
-          200: '#a5c7e0',
-          300: '#7ec8f2',
-          400: '#539ac1',
-          500: '#235d94',
-          600: '#1d4f7e',
-          700: '#0d4669',
+          50: '#fffbeb',
+          100: '#fef3c7',
+          200: '#fde68a',
+          300: '#fcd34d',
+          400: '#fbbf24',
+          500: '#f59e0b',
+          600: '#d97706',
+          700: '#b45309',
+          800: '#92400e',
+          900: '#78350f',
         },
         // Danger / semantic rose
         rose: {
