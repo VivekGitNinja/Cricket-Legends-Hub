@@ -351,7 +351,7 @@ export default function Home() {
   const heroState = heroMatch ? statusOf(heroMatch, 0) : 'completed'
 
   return (
-    <div className="bg-[#020507] text-[#D9EAF6] [--bg-elevated:#0A1420] [--bg-glass:rgba(165,199,224,0.05)] [--bg-glass-strong:rgba(165,199,224,0.1)] [--border-subtle:rgba(83,154,193,0.18)] [--border-strong:rgba(165,199,224,0.32)] [--border-brand:rgba(83,154,193,0.55)] [--text-primary:#D9EAF6] [--text-secondary:#A5C7E0] [--text-muted:#8AA6BC]">
+    <div className="bg-[#020507] text-[#D9EAF6] [--bg-elevated:#0A1420] [--bg-glass:rgba(165,199,224,0.05)] [--bg-glass-strong:rgba(165,199,224,0.1)] [--border-subtle:rgba(83,154,193,0.18)] [--border-strong:rgba(165,199,224,0.32)] [--border-brand:rgba(83,154,193,0.55)] [--text-primary:#D9EAF6] [--text-secondary:#A5C7E0] [--text-muted:#9DB8CC]">
       <Seo path="/" />
 
       {/* Live ticker */}
@@ -392,7 +392,7 @@ export default function Home() {
           {/* giant watermark year */}
           <motion.span
             style={{ y: watermarkY }}
-            className="absolute -right-4 top-6 select-none font-display text-[11rem] font-extrabold leading-none tracking-tighter text-white/[0.035] md:text-[17rem]"
+            className="absolute right-2 top-6 select-none font-display text-[10rem] font-extrabold leading-none tracking-tighter text-white/[0.035] md:text-[15rem]"
           >
             1877
           </motion.span>
@@ -473,7 +473,7 @@ export default function Home() {
             >
               <motion.div
                 style={{ x: ballX, y: ballY }}
-                className="pointer-events-none absolute -top-16 right-0 z-0 hidden scale-[0.55] opacity-90 sm:block"
+                className="pointer-events-none absolute -left-20 top-28 z-0 hidden scale-[0.5] opacity-90 lg:block"
                 aria-hidden="true"
               >
                 <CricketBall3D />
@@ -621,7 +621,7 @@ export default function Home() {
       </div>
 
       {/* ============================== BENTO ============================== */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <Shell>
           <SectionHead
             eyebrow="The pavilion"
@@ -715,20 +715,36 @@ export default function Home() {
               icon={HelpCircle}
               title="The Quiz"
               text="Era-spanning trivia that gets harder the longer you survive."
-            />
+            >
+              <p className="relative mt-6 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--text-muted)]">
+                10 questions · Every era · Best score saved
+              </p>
+            </BentoTile>
             <BentoTile
               to="/world-cups"
               icon={Globe2}
               title="World Cup History"
               text="Every ODI and T20 World Cup — finals, venues, heroes."
-            />
+            >
+              <p className="relative mt-6 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--text-muted)]">
+                13 ODI editions · 9 T20 editions
+              </p>
+            </BentoTile>
             <BentoTile
               to="/rankings"
               icon={BarChart3}
               title="ICC Rankings"
               text="Top-five batting, bowling and all-rounder tables, all formats."
               className="sm:col-span-2 lg:col-span-2"
-            />
+            >
+              <div className="relative mt-6 flex gap-2" aria-hidden="true">
+                {['TEST', 'ODI', 'T20'].map((f) => (
+                  <span key={f} className="rounded-full border border-[#539AC1]/40 bg-[#235D94]/15 px-3 py-1 font-mono text-[10px] font-bold tracking-[0.2em] text-[#7EC8F2]">
+                    {f}
+                  </span>
+                ))}
+              </div>
+            </BentoTile>
           </motion.div>
         </Shell>
       </section>
@@ -762,10 +778,10 @@ export default function Home() {
       </section>
 
       {/* ============================== MATCHES ============================== */}
-      <section id="matches" className="py-20 md:py-28">
+      <section id="matches" className="py-16 md:py-20">
         <Shell>
           <SectionHead
-            eyebrow="Live today"
+            eyebrow={source === 'api' ? 'Live today' : 'From the archive'}
             title={source === 'api' ? 'Live cricket, right now' : 'Matches that made history'}
             description={
               source === 'api'
@@ -801,7 +817,7 @@ export default function Home() {
       </section>
 
       {/* ============================ GOAT INDEX ============================ */}
-      <section className="border-y border-[var(--border-subtle)] bg-[#0A1420]/60 py-20 md:py-28">
+      <section className="border-y border-[var(--border-subtle)] bg-[#0A1420]/60 py-16 md:py-20">
         <Shell>
           <SectionHead
             eyebrow="Hall of Fame"
@@ -909,7 +925,7 @@ export default function Home() {
       </section>
 
       {/* =========================== FEATURED LEGENDS =========================== */}
-      <section className="py-20 md:py-28">
+      <section className="py-16 md:py-20">
         <Shell>
           <SectionHead
             eyebrow="Featured icons"
@@ -930,7 +946,7 @@ export default function Home() {
           >
             {top.map((legend, i) => (
               <TiltCard key={legend.id} maxTilt={6} className="h-full">
-                <LegendCard legend={legend} index={i} />
+                <LegendCard legend={{ ...legend, goatScore: legend._goat }} index={i} />
               </TiltCard>
             ))}
           </motion.div>
@@ -938,7 +954,7 @@ export default function Home() {
       </section>
 
       {/* ================================ RECORDS ================================ */}
-      <section className="border-y border-[var(--border-subtle)] bg-[#0A1420]/60 py-20 md:py-28">
+      <section className="border-y border-[var(--border-subtle)] bg-[#0A1420]/60 py-16 md:py-20">
         <Shell>
           <SectionHead
             eyebrow="From the records"
@@ -983,7 +999,7 @@ export default function Home() {
 
       {/* ================================ NEWSROOM ================================ */}
       {newsItems.length > 0 && (
-        <section className="py-20 md:py-28">
+        <section className="py-16 md:py-20">
           <Shell>
             <SectionHead
               eyebrow="Newsroom"
