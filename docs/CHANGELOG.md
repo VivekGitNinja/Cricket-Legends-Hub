@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.12.0 — 2026-12-16
+
+### Home page, take two — real match-day photography
+
+- **Photo-first hero** — the typography template is gone. The home page now opens inside a real stadium: a packed Eden Gardens under IPL floodlights (Wikimedia Commons, CC BY-SA 4.0), a broadcast-style scorebug along the bottom, and a tilted match-day polaroid of Kohli running between wickets (CC BY 2.0)
+- **"Grounds that raised legends"** — Dharamshala under the Himalayas, Eden Gardens by day, and the MCG glowing at night as full-bleed photo cards
+- **Real Tendulkar photograph** on the GOAT #1 card (Pulkit Sinha, CC BY-SA 2.0) and the MCG at night behind the closing CTA, with full photo credits on the page
+- Polish from live verification: no pale flash on load, one consistent GOAT score across sections, brighter muted text, honest archive labelling
+
 ## 2.11.0 — 2026-12-16
 
 ### Home page rebuilt — "Floodlit Legends"

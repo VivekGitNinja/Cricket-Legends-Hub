@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
+import { motion } from 'framer-motion'
 import {
   ArrowRight,
   ArrowUpRight,
   BarChart3,
   Calculator,
-  CheckCircle2,
   Crown,
   Flame,
   GitCompare,
@@ -16,16 +15,13 @@ import {
   Newspaper,
   Play,
   Radio,
-  Sparkles,
   Star,
-  Swords,
   Trophy,
   Users,
 } from 'lucide-react'
 import { LEGENDS, MATCHES, RECORDS } from '../data/legends'
 import { api, normalizeApiMatch } from '../lib/api'
 import { rankLegends } from '../utils/goat'
-import { useCountUp } from '../hooks/useCountUp'
 import { fadeUp, stagger } from '../animations/variants'
 import Button from '../components/ui/Button'
 import Badge from '../components/ui/Badge'
@@ -34,7 +30,6 @@ import LegendCard from '../components/legends/LegendCard'
 import Seo from '../components/ui/Seo'
 import Avatar from '../components/ui/Avatar'
 import TiltCard from '../components/effects/TiltCard'
-import CricketBall3D from '../components/effects/CricketBall3D'
 
 /**
  * Home — "Floodlit Legends" redesign.
@@ -43,6 +38,8 @@ import CricketBall3D from '../components/effects/CricketBall3D'
  * live score above the fold, asymmetric reactive bento for features,
  * archival/editorial index for rankings, scroll as narrative.
  */
+
+const BASE = import.meta.env.BASE_URL || '/'
 
 const HEADLINE_TICKER = [
   '340 players · 20 countries · every era',
@@ -113,60 +110,6 @@ function SectionHead({ eyebrow, title, description, action }) {
 function Shell({ children, className = '' }) {
   return (
     <div className={`mx-auto max-w-[var(--container)] px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>
-  )
-}
-
-function HeroStat({ label, value, suffix = '' }) {
-  const n = useCountUp(value, 1500, true)
-  return (
-    <div className="px-4 py-5 text-center sm:px-6">
-      <div className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] md:text-4xl">
-        {n}
-        <span className="text-amber-300">{suffix}</span>
-      </div>
-      <div className="mt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--text-muted)]">
-        {label}
-      </div>
-    </div>
-  )
-}
-
-function ScoreRing({ score, size = 92 }) {
-  const r = 40
-  const circumference = 2 * Math.PI * r
-  const filled = Math.max(0, Math.min(100, score)) / 100
-  return (
-    <div className="relative shrink-0" style={{ width: size, height: size }} aria-label={`GOAT score ${score}`}>
-      <svg viewBox="0 0 92 92" className="h-full w-full -rotate-90">
-        <circle cx="46" cy="46" r={r} fill="none" stroke="rgba(83,154,193,0.18)" strokeWidth="7" />
-        <motion.circle
-          cx="46"
-          cy="46"
-          r={r}
-          fill="none"
-          stroke="url(#goat-ring)"
-          strokeWidth="7"
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          initial={{ strokeDashoffset: circumference }}
-          whileInView={{ strokeDashoffset: circumference * (1 - filled) }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-        />
-        <defs>
-          <linearGradient id="goat-ring" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#7EC8F2" />
-            <stop offset="100%" stopColor="#FCD34D" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-xl font-extrabold leading-none text-[var(--text-primary)]">{score}</span>
-        <span className="mt-1 font-mono text-[8px] font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">
-          GOAT
-        </span>
-      </div>
-    </div>
   )
 }
 
@@ -305,23 +248,6 @@ export default function Home() {
   const [source, setSource] = useState('local')
   const [newsItems, setNewsItems] = useState([])
 
-  // Mouse parallax for the hero scene + scroll parallax for the watermark.
-  const mx = useMotionValue(0)
-  const my = useMotionValue(0)
-  const ballX = useSpring(useTransform(mx, [-0.5, 0.5], [-20, 20]), { stiffness: 55, damping: 16 })
-  const ballY = useSpring(useTransform(my, [-0.5, 0.5], [-12, 12]), { stiffness: 55, damping: 16 })
-  const { scrollY } = useScroll()
-  const watermarkY = useTransform(scrollY, [0, 900], [0, 120])
-
-  const onMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect()
-    mx.set((e.clientX - rect.left) / rect.width - 0.5)
-    my.set((e.clientY - rect.top) / rect.height - 0.5)
-  }
-  const onMouseLeave = () => {
-    mx.set(0)
-    my.set(0)
-  }
 
   useEffect(() => {
     let mounted = true
@@ -369,240 +295,130 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ============================== HERO ============================== */}
-      <section
-        className="relative overflow-hidden pb-14 pt-12 md:pt-16"
-        onMouseMove={onMouseMove}
-        onMouseLeave={onMouseLeave}
-      >
-        {/* Floodlit stadium backdrop */}
-        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_-10%,rgba(83,154,193,0.32),transparent_65%)]" />
-          <div className="absolute -left-40 -top-32 h-[28rem] w-[28rem] rounded-full bg-[#235D94]/30 blur-[120px]" />
-          <div className="absolute -right-32 top-24 h-96 w-96 rounded-full bg-amber-400/[0.07] blur-[120px]" />
-          {/* floodlight beams */}
-          <div className="absolute left-[6%] top-0 h-[34rem] w-40 origin-top rotate-[18deg] bg-gradient-to-b from-[#A5C7E0]/[0.10] to-transparent blur-md [clip-path:polygon(42%_0,58%_0,100%_100%,0_100%)]" />
-          <div className="absolute right-[6%] top-0 h-[34rem] w-40 origin-top -rotate-[18deg] bg-gradient-to-b from-[#A5C7E0]/[0.10] to-transparent blur-md [clip-path:polygon(42%_0,58%_0,100%_100%,0_100%)]" />
-          {/* pitch */}
-          <div className="absolute bottom-0 left-1/2 h-56 w-[46rem] max-w-none -translate-x-1/2 bg-gradient-to-t from-emerald-500/[0.13] via-emerald-500/[0.05] to-transparent [clip-path:polygon(38%_0,62%_0,100%_100%,0_100%)]" />
-          <div className="absolute bottom-10 left-1/2 h-px w-[30rem] max-w-[90vw] -translate-x-1/2 bg-white/15" />
-          <div className="absolute bottom-24 left-1/2 h-px w-56 max-w-[60vw] -translate-x-1/2 bg-white/10" />
-          {/* dot grid */}
-          <div className="absolute inset-0 opacity-[0.05] [background-image:radial-gradient(circle,rgba(165,199,224,0.8)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black_15%,transparent_72%)]" />
-          {/* giant watermark year */}
-          <motion.span
-            style={{ y: watermarkY }}
-            className="absolute right-2 top-6 select-none font-display text-[10rem] font-extrabold leading-none tracking-tighter text-white/[0.035] md:text-[15rem]"
-          >
-            1877
-          </motion.span>
-        </div>
+      {/* ============================== HERO — match day ============================== */}
+      <section className="relative isolate overflow-hidden bg-black text-white">
+        {/* Real photograph: Eden Gardens under lights, IPL night, packed stands */}
+        <motion.img
+          src={`${BASE}photos/eden-gardens-night.jpg`}
+          alt="A packed Eden Gardens crowd under floodlights during an IPL night match in Kolkata"
+          className="absolute inset-0 h-full w-full object-cover object-[center_38%]"
+          initial={{ scale: 1.09 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2.6, ease: [0.16, 1, 0.3, 1] }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-black/5" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#020507] via-transparent to-black/35" aria-hidden="true" />
+        <p className="absolute right-5 top-5 z-10 hidden font-mono text-[10px] uppercase tracking-[0.18em] text-white/55 lg:block">
+          Eden Gardens, Kolkata · Photo: Indraprakashinfo · CC BY-SA 4.0
+        </p>
 
-        <Shell className="relative">
-          {/* meta strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] font-bold uppercase tracking-[0.28em] text-[var(--text-muted)]"
-          >
-            <span className="inline-flex items-center gap-2 text-[#7EC8F2]">
-              <Sparkles className="h-3.5 w-3.5" /> The ultimate cricket legends platform
-            </span>
-            <span className="hidden sm:inline">Est. 1877 — every era</span>
-            <span className="hidden md:inline">Free · Open source · No sign-up</span>
-          </motion.div>
-
-          <div className="mt-10 grid items-center gap-14 lg:grid-cols-[1.12fr_0.88fr] lg:gap-8">
-            {/* Copy — typography is the hero */}
-            <motion.div initial="hidden" animate="show" variants={stagger} className="text-center lg:text-left">
-              <h1 className="font-display font-extrabold uppercase leading-[0.88] tracking-[-0.03em]">
-                <motion.span variants={fadeUp} className="block text-[clamp(3.4rem,11vw,7.5rem)] text-[var(--text-primary)]">
-                  Legends
-                </motion.span>
-                <motion.span
-                  variants={fadeUp}
-                  className="block text-[clamp(3.4rem,11vw,7.5rem)] text-transparent [-webkit-text-stroke:2px_rgba(126,200,242,0.75)]"
-                >
-                  Never
-                </motion.span>
-                <motion.span variants={fadeUp} className="block text-[clamp(3.4rem,11vw,7.5rem)]">
-                  <span className="text-brand-gradient">Retire</span>
-                  <span className="text-amber-300">.</span>
-                </motion.span>
-              </h1>
-
+        <Shell className="relative flex min-h-[92svh] flex-col justify-end pt-32">
+          <div className="grid items-end gap-12 lg:grid-cols-[1fr_370px]">
+            <motion.div initial="hidden" animate="show" variants={stagger}>
               <motion.p
                 variants={fadeUp}
-                className="mx-auto mt-7 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] md:text-lg lg:mx-0"
+                className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-black/55 px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-white backdrop-blur-md"
               >
-                340+ players, 20 countries, one argument that never ends — who is the greatest?
-                Live matches, transparent GOAT rankings, head-to-heads and your dream XI,
-                under one floodlit roof.
+                <span className="live-dot h-2 w-2 rounded-full bg-red-500" />
+                Match day · Eden Gardens, Kolkata
               </motion.p>
-
-              <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-                <Button as={Link} to="/legends" size="lg">
-                  Explore legends <ArrowRight className="h-4 w-4" />
-                </Button>
-                <Button as={Link} to="/live" variant="secondary" size="lg">
-                  <span className="live-dot h-2 w-2 rounded-full bg-amber-300" />
-                  <Play className="h-4 w-4" /> Match centre
-                </Button>
-              </motion.div>
-
-              <motion.div
+              <motion.h1
                 variants={fadeUp}
-                className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[var(--text-muted)] lg:justify-start"
+                className="mt-6 font-display text-[clamp(3.1rem,8.5vw,7rem)] font-extrabold leading-[0.94] tracking-tight [text-shadow:0_4px_40px_rgba(0,0,0,0.55)]"
               >
-                {['Live API data', 'Offline-first archive', 'Transparent scoring'].map((chip) => (
-                  <span key={chip} className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-[#539AC1]" />
-                    {chip}
-                  </span>
-                ))}
+                Legends are made
+                <span className="block italic text-amber-300">under lights.</span>
+              </motion.h1>
+              <motion.p
+                variants={fadeUp}
+                className="mt-6 max-w-xl text-base leading-relaxed text-white/85 md:text-lg"
+              >
+                Not in a studio. In front of a roaring crowd, floodlights burning, a whole
+                country holding its breath. That is where the greats became legends — this
+                is where their stories, records and rivalries live on.
+              </motion.p>
+              <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-3">
+                <Link
+                  to="/legends"
+                  className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-7 py-3.5 font-display text-base font-bold text-black shadow-[0_10px_40px_rgba(251,191,36,0.35)] transition hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+                >
+                  Meet the legends <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/live"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 py-3.5 font-display text-base font-bold text-white backdrop-blur-md transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <Play className="h-4 w-4" /> Match centre
+                </Link>
               </motion.div>
+              <motion.p
+                variants={fadeUp}
+                className="mt-6 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-white/65"
+              >
+                340+ players · 20 countries · 149 years of cricket
+              </motion.p>
             </motion.div>
 
-            {/* Spotlight — GOAT #1 trading card */}
-            <motion.div
-              initial={{ opacity: 0, y: 36, rotate: 2 }}
-              animate={{ opacity: 1, y: 0, rotate: 0 }}
-              transition={{ delay: 0.3, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="relative mx-auto w-full max-w-md lg:max-w-none"
+            {/* Match-day polaroid — real action, not a render */}
+            <motion.figure
+              initial={{ opacity: 0, y: 44, rotate: 5 }}
+              animate={{ opacity: 1, y: 0, rotate: 2 }}
+              transition={{ delay: 0.5, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              className="hidden bg-white p-2.5 pb-3 shadow-[0_30px_80px_rgba(0,0,0,0.6)] md:block"
             >
-              <motion.div
-                style={{ x: ballX, y: ballY }}
-                className="pointer-events-none absolute -left-20 top-28 z-0 hidden scale-[0.5] opacity-90 lg:block"
-                aria-hidden="true"
-              >
-                <CricketBall3D />
-              </motion.div>
-
-              <TiltCard maxTilt={6} className="relative z-10">
-                <div className="gradient-border relative overflow-hidden rounded-[1.75rem] p-7 shadow-[var(--shadow-glow)]">
-                  <div
-                    className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_0%,rgba(252,211,77,0.14),transparent_55%)]"
-                    aria-hidden="true"
-                  />
-                  <div className="relative flex items-center justify-between">
-                    <Badge tone="gold">
-                      <Crown className="h-3.5 w-3.5" /> GOAT · Rank #1
-                    </Badge>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[var(--text-muted)]">
-                      {spotlight.era}
-                    </span>
-                  </div>
-
-                  <div className="relative mt-7 flex items-center gap-5">
-                    <div className="relative">
-                      <div className="absolute -inset-4 rounded-full bg-[#235D94]/40 blur-2xl" aria-hidden="true" />
-                      <Avatar name={spotlight.name} src={spotlight.image} size="xl" className="relative" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-amber-300">
-                        {spotlight.nickName || 'The greatest'}
-                      </p>
-                      <h2 className="mt-1.5 font-display text-3xl font-extrabold leading-tight tracking-tight text-[var(--text-primary)]">
-                        {spotlight.name}
-                      </h2>
-                      <p className="mt-1 text-sm text-[var(--text-muted)]">
-                        {spotlight.country} · {spotlight.role}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="relative mt-7 flex items-center gap-6 rounded-2xl border border-[var(--border-subtle)] bg-black/25 p-5">
-                    <ScoreRing score={spotlight._goat} />
-                    <div className="grid flex-1 grid-cols-2 gap-4">
-                      <div>
-                        <p className="font-display text-xl font-extrabold tabular-nums text-[var(--text-primary)]">
-                          {(spotlight.stats?.test?.runs || 0).toLocaleString('en-IN')}
-                        </p>
-                        <p className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">
-                          Test runs
-                        </p>
-                      </div>
-                      <div>
-                        <p className="font-display text-xl font-extrabold tabular-nums text-[var(--text-primary)]">
-                          {(spotlight.stats?.odi?.runs || 0).toLocaleString('en-IN')}
-                        </p>
-                        <p className="mt-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.2em] text-[var(--text-muted)]">
-                          ODI runs
-                        </p>
-                      </div>
-                      <div className="col-span-2">
-                        <ScoreBar score={spotlight._goat} />
-                        <p className="mt-2 text-[11px] text-[var(--text-muted)]">
-                          Weighted across formats, longevity, peak &amp; impact.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="relative mt-6 flex gap-3">
-                    <Button as={Link} to={`/legends/${spotlight.id}`} className="flex-1">
-                      View profile <ArrowRight className="h-4 w-4" />
-                    </Button>
-                    <Button as={Link} to="/compare" variant="secondary" className="flex-1">
-                      <Swords className="h-4 w-4" /> Challenge him
-                    </Button>
-                  </div>
-                </div>
-              </TiltCard>
-            </motion.div>
+              <img
+                src={`${BASE}photos/kohli-crease.jpg`}
+                alt="Virat Kohli running between the wickets for India against New Zealand"
+                className="aspect-[4/3] w-full object-cover"
+                loading="eager"
+              />
+              <figcaption className="flex items-center justify-between px-1 pt-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-700">
+                <span>Kohli, between wickets</span>
+                <span className="text-neutral-400">IND v NZ</span>
+              </figcaption>
+            </motion.figure>
           </div>
 
-          {/* Live score above the fold */}
+          {/* Broadcast scorebug */}
           {heroMatch && (
             <motion.div
-              initial={{ opacity: 0, y: 28 }}
+              initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="relative mt-14"
+              transition={{ delay: 0.75, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-14"
             >
               <Link
                 to="/matches"
-                className="group flex flex-col gap-4 rounded-[var(--radius-2xl)] border border-[var(--border-subtle)] bg-[#0A1420]/80 px-6 py-5 backdrop-blur-xl transition hover:border-[#539AC1]/60 hover:shadow-[var(--shadow-glow)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#539AC1] md:flex-row md:items-center md:gap-8"
+                className="group flex flex-col overflow-hidden rounded-t-2xl border border-b-0 border-white/20 bg-black/60 backdrop-blur-xl transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:flex-row sm:items-stretch"
                 aria-label={`${heroMatch.teamA} versus ${heroMatch.teamB}, ${heroMatch.result || heroState}`}
               >
-                <span className="inline-flex shrink-0 items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-amber-300">
-                  <span className="live-dot h-2 w-2 rounded-full bg-amber-300" />
-                  {heroState === 'live' ? 'Live now' : source === 'api' ? 'Latest result' : 'Classic encounter'}
+                <span className="flex items-center gap-2 bg-red-600 px-5 py-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-white">
+                  <span className="live-dot h-1.5 w-1.5 rounded-full bg-white" />
+                  {heroState === 'live' ? 'Live' : 'Classic'}
                 </span>
-                <span className="flex flex-wrap items-baseline gap-x-4 gap-y-1 font-display text-lg font-bold text-[var(--text-primary)] md:text-xl">
-                  {heroMatch.teamA}
-                  <span className="font-mono tabular-nums text-[#7EC8F2]">{heroMatch.scoreA || '—'}</span>
-                  <span className="text-sm font-semibold text-[var(--text-muted)]">vs</span>
-                  {heroMatch.teamB}
-                  <span className="font-mono tabular-nums text-[#7EC8F2]">{heroMatch.scoreB || '—'}</span>
+                <span className="flex flex-wrap items-center gap-x-5 gap-y-1 px-5 py-3.5 font-display text-lg font-bold">
+                  <span>
+                    {heroMatch.teamA}{' '}
+                    <span className="font-mono tabular-nums text-amber-300">{heroMatch.scoreA || '—'}</span>
+                  </span>
+                  <span className="text-sm font-semibold text-white/50">v</span>
+                  <span>
+                    {heroMatch.teamB}{' '}
+                    <span className="font-mono tabular-nums text-amber-300">{heroMatch.scoreB || '—'}</span>
+                  </span>
                 </span>
-                <span className="min-w-0 flex-1 truncate text-sm text-[var(--text-secondary)]">
+                <span className="flex min-w-0 flex-1 items-center truncate px-5 pb-3.5 text-sm text-white/75 sm:py-3.5">
                   {heroMatch.result}
                   {heroMatch.venue ? ` · ${heroMatch.venue}` : ''}
                 </span>
-                <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#7EC8F2] transition-all group-hover:gap-2.5">
+                <span className="hidden items-center gap-1.5 px-5 py-3.5 text-sm font-bold text-amber-300 transition-all group-hover:gap-2.5 md:inline-flex">
                   Match centre <ArrowRight className="h-4 w-4" />
                 </span>
               </Link>
             </motion.div>
           )}
-
-          {/* Stats band */}
-          <motion.dl
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mt-6 grid grid-cols-2 divide-x divide-[var(--border-subtle)] rounded-[var(--radius-2xl)] border border-[var(--border-subtle)] bg-[var(--bg-glass)] backdrop-blur-xl lg:grid-cols-4"
-          >
-            <HeroStat label="Players archived" value={340} suffix="+" />
-            <HeroStat label="Countries" value={20} />
-            <HeroStat label="Years of history" value={149} />
-            <HeroStat label="Ways to explore" value={20} suffix="+" />
-          </motion.dl>
         </Shell>
       </section>
-
       {/* Era names marquee */}
       <div className="overflow-hidden border-y border-[var(--border-subtle)] bg-[#0A1420]/60 py-5" aria-hidden="true">
         <div className="flex w-max animate-marquee">
@@ -619,6 +435,72 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      {/* ============================ THE GROUNDS ============================ */}
+      <section className="py-16 md:py-20">
+        <Shell>
+          <SectionHead
+            eyebrow="The grounds"
+            title="Stadiums that raised legends"
+            description="Every legend has a home crowd. These are the cauldrons, rooftops and mountain bowls where cricket turned into folklore."
+          />
+          <motion.div
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: '-60px' }}
+            variants={stagger}
+            className="grid gap-5 md:grid-cols-3"
+          >
+            {[
+              {
+                img: 'photos/dharamshala.jpg',
+                alt: 'HPCA Stadium in Dharamshala with snow-capped Himalayan peaks behind the pavilion',
+                place: 'Dharamshala, India',
+                line: 'Cricket in the shadow of the Himalayas',
+                to: '/countries',
+              },
+              {
+                img: 'photos/eden-gardens-day.jpg',
+                alt: 'Eden Gardens in Kolkata during a daytime match, floodlight towers over packed stands',
+                place: 'Eden Gardens, Kolkata',
+                line: 'The original cauldron — 66,000 voices',
+                to: '/matches',
+              },
+              {
+                img: 'photos/mcg-night.jpg',
+                alt: 'The Melbourne Cricket Ground glowing under floodlights at night, seen from above',
+                place: 'MCG, Melbourne',
+                line: 'A hundred thousand seats, one roar',
+                to: '/world-cups',
+              },
+            ].map((g) => (
+              <motion.div key={g.place} variants={fadeUp}>
+                <Link
+                  to={g.to}
+                  className="group relative block h-80 overflow-hidden rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                >
+                  <img
+                    src={`${BASE}${g.img}`}
+                    alt={g.alt}
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent" aria-hidden="true" />
+                  <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-amber-300">
+                      {g.place}
+                    </p>
+                    <p className="mt-2 font-display text-2xl font-bold leading-tight">{g.line}</p>
+                    <span className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white/85 transition-all group-hover:gap-2.5">
+                      Explore <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </motion.div>
+        </Shell>
+      </section>
 
       {/* ============================== BENTO ============================== */}
       <section className="py-16 md:py-20">
@@ -846,6 +728,12 @@ export default function Home() {
                   >
                     1
                   </span>
+                  <img
+                    src={`${BASE}photos/sachin-walk.jpg`}
+                    alt="Sachin Tendulkar walking out to bat in Test whites"
+                    className="relative mb-6 h-72 w-full rounded-2xl object-cover object-[center_18%]"
+                    loading="lazy"
+                  />
                   <Badge tone="gold" className="relative self-start">
                     <Crown className="h-3.5 w-3.5" /> Hall of Fame #1
                   </Badge>
@@ -1049,13 +937,14 @@ export default function Home() {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           className="gradient-border relative mx-auto max-w-[var(--container)] overflow-hidden rounded-[2rem] px-6 py-16 text-center md:py-24"
         >
-          <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_110%,rgba(35,93,148,0.45),transparent_70%)]" />
-            <span className="absolute left-1/2 top-2 -translate-x-1/2 select-none whitespace-nowrap font-display text-[7rem] font-extrabold uppercase leading-none tracking-tight text-white/[0.04] md:text-[11rem]">
-              Cricket
-            </span>
-            <div className="absolute bottom-0 left-1/2 h-28 w-[36rem] max-w-none -translate-x-1/2 bg-gradient-to-t from-emerald-500/[0.12] to-transparent [clip-path:polygon(40%_0,60%_0,100%_100%,0_100%)]" />
-          </div>
+          <img
+            src={`${BASE}photos/mcg-night.jpg`}
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45"
+            loading="lazy"
+          />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/25" aria-hidden="true" />
           <div className="relative">
             <Eyebrow>
               <span className="mx-auto">Your innings starts now</span>
@@ -1075,6 +964,12 @@ export default function Home() {
                 Take the quiz
               </Button>
             </div>
+            <p className="mx-auto mt-10 max-w-2xl text-[11px] leading-relaxed text-white/45">
+              Real match photography via Wikimedia Commons — Eden Gardens: Indraprakashinfo
+              (CC BY-SA 4.0) &amp; Partha Bhaumik (CC BY-SA 2.0) · Kohli: lensbug.chandru
+              (CC BY 2.0) · Tendulkar: Pulkit Sinha (CC BY-SA 2.0) · Dharamshala:
+              TheSereneRebel (CC BY-SA 4.0) · MCG: David Chau (CC BY 2.0).
+            </p>
           </div>
         </motion.div>
       </section>
