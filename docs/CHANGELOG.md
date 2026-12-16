@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.13.0 — 2026-12-16
+
+### Header and footer, rebuilt simple and real
+
+- **New broadcast masthead** — the glassy SaaS header is gone. A red LED score strip (est. 1877, classic 2011 final score) sits over a solid black bar with a stitched cricket-ball mark, uppercase nav with an amber active bar, a solid red LIVE button, and square bordered actions. The strip folds away on scroll; the mobile menu is a numbered scoreboard list
+- **New stadium footer** — opens with a full-bleed Dharamshala photograph and "Legends are made under lights.", then scoreboard columns (The Pavilion, Match Centre, The Archive), project links, photo credits, and a giant clipped LEGENDS wordmark at the boundary rope
+- **Avatar polish** — Kallis, Sangakkara and Lara photographs recropped face-centred; the hero scorebug now stays inside the first viewport at narrower widths too
+
 ## 2.12.0 — 2026-12-16
 
 ### Home page, take two — real match-day photography

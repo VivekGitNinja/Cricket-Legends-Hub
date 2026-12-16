@@ -1,54 +1,129 @@
 import { Link } from 'react-router-dom'
-import { Github, Mail, Radio } from 'lucide-react'
+import { ArrowRight, Github, Mail } from 'lucide-react'
 import { NAV_LINKS, SITE } from '../../config/site'
 
-const PLATFORM_LINKS = NAV_LINKS.filter((l) =>
-  ['/legends', '/compare', '/hall-of-fame', '/matches', '/goat', '/dream-team'].includes(l.to)
-)
+const BASE = import.meta.env.BASE_URL || '/'
 
-const RESOURCE_LINKS = NAV_LINKS.filter((l) =>
-  ['/world-cups', '/rankings', '/records', '/quiz', '/timeline', '/countries'].includes(l.to)
-)
+const COLUMNS = [
+  {
+    title: 'The Pavilion',
+    links: ['/legends', '/players', '/hall-of-fame', '/goat', '/compare', '/dream-team'],
+  },
+  {
+    title: 'Match Centre',
+    links: ['/live', '/matches', '/squads', '/world-cups', '/rankings', '/news'],
+  },
+  {
+    title: 'The Archive',
+    links: ['/records', '/timeline', '/countries', '/quiz', '/favorites'],
+  },
+]
+
+const byPath = Object.fromEntries(NAV_LINKS.map((l) => [l.to, l.label]))
+byPath['/favorites'] = 'Favorites'
+
+function CricketBall({ className = 'h-10 w-10' }) {
+  return (
+    <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
+      <circle cx="20" cy="20" r="18" fill="#B91C1C" />
+      <circle cx="20" cy="20" r="18" fill="none" stroke="#7F1D1D" strokeWidth="1.5" />
+      <path
+        d="M11 5.5c5 4.5 5 24.5 0 29"
+        fill="none"
+        stroke="#FDE68A"
+        strokeWidth="1.8"
+        strokeDasharray="3 2.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M29 5.5c-5 4.5-5 24.5 0 29"
+        fill="none"
+        stroke="#FDE68A"
+        strokeWidth="1.8"
+        strokeDasharray="3 2.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  )
+}
 
 export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="mt-auto border-t border-[var(--border-subtle)] bg-[#050D16] text-[#D9EAF6] [--bg-elevated:#0A1420] [--bg-glass:rgba(165,199,224,0.06)] [--border-subtle:rgba(83,154,193,0.18)] [--border-strong:rgba(165,199,224,0.32)] [--text-primary:#D9EAF6] [--text-secondary:#A5C7E0] [--text-muted:#8AA6BC]">
+    <footer className="mt-auto bg-[#04070A] text-white">
+      {/* Closing band — the stadium at night, one last look */}
+      <section className="relative overflow-hidden">
+        <img
+          src={`${BASE}photos/dharamshala.jpg`}
+          alt="HPCA Stadium in Dharamshala with snow-capped Himalayan peaks behind the pavilion"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/20" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#04070A] via-transparent to-black/30" aria-hidden="true" />
+        <div className="relative mx-auto max-w-[var(--container)] px-4 py-20 sm:px-6 md:py-24 lg:px-8">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.3em] text-amber-300">
+            HPCA Stadium, Dharamshala · In the shadow of the Himalayas
+          </p>
+          <h2 className="mt-4 max-w-2xl font-display text-4xl font-extrabold leading-[1.02] tracking-tight md:text-6xl">
+            Legends are made <span className="italic text-amber-300">under lights.</span>
+          </h2>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80">
+            Their stories, records and rivalries — kept the way the game deserves.
+            Pick a legend and start where the roar began.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              to="/legends"
+              className="inline-flex items-center gap-2 bg-amber-400 px-6 py-3 font-display text-sm font-bold uppercase tracking-[0.12em] text-black transition hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+            >
+              Meet the legends <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/live"
+              className="inline-flex items-center gap-2 border border-white/40 bg-black/30 px-6 py-3 font-display text-sm font-bold uppercase tracking-[0.12em] text-white backdrop-blur-sm transition hover:bg-black/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <span className="live-dot h-2 w-2 rounded-full bg-red-500" /> Match centre
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Scoreboard columns */}
       <div className="mx-auto max-w-[var(--container)] px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
+        <div className="grid gap-12 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div>
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#2F74B4] to-[#0D4669] text-sm font-black text-white shadow-[var(--shadow-glow)]">
-                CL
-              </span>
-              <span className="font-display text-lg font-bold text-[var(--text-primary)]">
-                {SITE.name}
+            <div className="flex items-center gap-3">
+              <CricketBall />
+              <span className="flex flex-col leading-none">
+                <span className="font-display text-lg font-extrabold uppercase tracking-wide">
+                  Cricket Legends
+                </span>
+                <span className="mt-1 font-mono text-[9px] font-bold uppercase tracking-[0.55em] text-amber-400">
+                  Hub
+                </span>
               </span>
             </div>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/65">
               {SITE.description}
             </p>
-            <Link
-              to="/matches"
-              className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[#235D94]/40 bg-[#235D94]/15 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#7EC8F2] transition hover:bg-[#235D94]/25"
-            >
-              <Radio className="h-3 w-3" />
-              Live Matches
-            </Link>
-            <div className="mt-5 flex gap-3">
+            <p className="mt-5 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-white/45">
+              340+ players · 20 countries · Since 1877
+            </p>
+            <div className="mt-6 flex gap-2">
               <a
                 href={SITE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-[var(--border-subtle)] p-2.5 text-[var(--text-secondary)] transition hover:border-[#235D94]/40 hover:text-[#7EC8F2]"
+                className="flex h-10 w-10 items-center justify-center border border-white/15 text-white/75 transition hover:border-amber-400/60 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                 aria-label="GitHub repository"
               >
                 <Github className="h-4 w-4" />
               </a>
               <a
                 href={`mailto:${SITE.author.email}`}
-                className="rounded-xl border border-[var(--border-subtle)] p-2.5 text-[var(--text-secondary)] transition hover:border-[#235D94]/40 hover:text-[#7EC8F2]"
+                className="flex h-10 w-10 items-center justify-center border border-white/15 text-white/75 transition hover:border-amber-400/60 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                 aria-label="Email author"
               >
                 <Mail className="h-4 w-4" />
@@ -56,72 +131,56 @@ export default function Footer() {
             </div>
           </div>
 
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-              Platform
-            </h3>
-            <ul className="mt-4 space-y-2">
-              {PLATFORM_LINKS.map((l) => (
-                <li key={l.to}>
-                  <Link
-                    to={l.to}
-                    className="text-sm text-[var(--text-secondary)] transition hover:text-[#7EC8F2]"
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-              Resources
-            </h3>
-            <ul className="mt-4 space-y-2">
-              {RESOURCE_LINKS.map((l) => (
-                <li key={l.to}>
-                  <Link
-                    to={l.to}
-                    className="text-sm text-[var(--text-secondary)] transition hover:text-[#7EC8F2]"
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-              Project
-            </h3>
-            <ul className="mt-4 space-y-2 text-sm text-[var(--text-secondary)]">
-              <li>
-                <Link to="/about" className="transition hover:text-[#7EC8F2]">
-                  About
-                </Link>
-              </li>
-              <li>
-                <a href={SITE.github} target="_blank" rel="noopener noreferrer" className="transition hover:text-[#7EC8F2]">
-                  Source Code
-                </a>
-              </li>
-              <li className="pt-1 text-xs text-[var(--text-muted)]">
-                {SITE.author.email}
-                <br />
-                {SITE.author.github}
-              </li>
-            </ul>
-          </div>
+          {COLUMNS.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-amber-400">
+                {col.title}
+              </h3>
+              <ul className="mt-5 space-y-2.5">
+                {col.links.map((to) => (
+                  <li key={to}>
+                    <Link
+                      to={to}
+                      className="text-sm font-medium text-white/70 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                    >
+                      {byPath[to] || to}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
+        {/* Project row */}
+        <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-white/10 pt-7 text-sm">
+          <Link to="/about" className="font-semibold text-white/80 transition hover:text-amber-300">
+            About the project
+          </Link>
+          <a
+            href={SITE.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-white/80 transition hover:text-amber-300"
+          >
+            Source code
+          </a>
+          <span className="text-white/50">{SITE.author.email}</span>
+        </div>
+
+        <div className="mt-6 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {SITE.name}. Built by {SITE.author.name}. All rights reserved.
+            © {year} {SITE.name}. Built by {SITE.author.name}.
           </p>
-          <p>Crafted for fans, recruiters, and the love of cricket.</p>
+          <p>Real match photography via Wikimedia Commons, CC licences.</p>
         </div>
+      </div>
+
+      {/* Giant wordmark, clipped at the boundary rope */}
+      <div className="overflow-hidden" aria-hidden="true">
+        <p className="-mb-[0.23em] select-none text-center font-display text-[17.5vw] font-extrabold uppercase leading-none tracking-tight text-white/[0.05]">
+          Legends
+        </p>
       </div>
     </footer>
   )

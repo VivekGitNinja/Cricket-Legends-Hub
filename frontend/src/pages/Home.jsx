@@ -323,7 +323,7 @@ export default function Home() {
           Eden Gardens, Kolkata · Photo: Indraprakashinfo · CC BY-SA 4.0
         </p>
 
-        <Shell className="relative flex min-h-[88svh] flex-col justify-end pt-24">
+        <Shell className="relative flex min-h-[calc(100svh-6.5rem)] flex-col justify-end pt-16">
           <div className="grid items-end gap-12 lg:grid-cols-[1fr_370px]">
             <motion.div initial="hidden" animate="show" variants={stagger}>
               <motion.p
@@ -375,7 +375,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 44, rotate: 5 }}
               animate={{ opacity: 1, y: 0, rotate: 2 }}
               transition={{ delay: 0.5, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              className="hidden bg-white p-2.5 pb-3 shadow-[0_30px_80px_rgba(0,0,0,0.6)] md:block"
+              className="hidden bg-white p-2.5 pb-3 shadow-[0_30px_80px_rgba(0,0,0,0.6)] lg:block"
             >
               <img
                 src={`${BASE}photos/kohli-crease.jpg`}
@@ -396,7 +396,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.75, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-14"
+              className="mt-8"
             >
               <Link
                 to="/matches"
