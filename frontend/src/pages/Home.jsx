@@ -41,6 +41,17 @@ import TiltCard from '../components/effects/TiltCard'
 
 const BASE = import.meta.env.BASE_URL || '/'
 
+// Real match photographs (Wikimedia Commons, CC licences — credited on the page)
+const PLAYER_PHOTOS = {
+  'sachin-tendulkar': `${BASE}photos/sachin-avatar.jpg`,
+  'virat-kohli': `${BASE}photos/kohli-avatar.jpg`,
+  'jacques-kallis': `${BASE}photos/kallis-avatar.jpg`,
+  'ricky-ponting': `${BASE}photos/ponting-avatar.jpg`,
+  'kumar-sangakkara': `${BASE}photos/sangakkara-avatar.jpg`,
+  'brian-lara': `${BASE}photos/lara-avatar.jpg`,
+}
+const photoOf = (legend) => PLAYER_PHOTOS[legend.id] || legend.image
+
 const HEADLINE_TICKER = [
   '340 players · 20 countries · every era',
   'India — T20 World Champions 2024',
@@ -312,7 +323,7 @@ export default function Home() {
           Eden Gardens, Kolkata · Photo: Indraprakashinfo · CC BY-SA 4.0
         </p>
 
-        <Shell className="relative flex min-h-[92svh] flex-col justify-end pt-32">
+        <Shell className="relative flex min-h-[88svh] flex-col justify-end pt-24">
           <div className="grid items-end gap-12 lg:grid-cols-[1fr_370px]">
             <motion.div initial="hidden" animate="show" variants={stagger}>
               <motion.p
@@ -570,9 +581,9 @@ export default function Home() {
               text="Any two legends, side by side — metrics, charts and one verdict."
             >
               <div className="relative mt-6 flex items-center gap-3">
-                <Avatar name={spotlight.name} src={spotlight.image} size="sm" />
+                <Avatar name={spotlight.name} src={photoOf(spotlight)} size="sm" />
                 <span className="font-display text-sm font-extrabold italic text-amber-300">VS</span>
-                <Avatar name={challenger.name} src={challenger.image} size="sm" />
+                <Avatar name={challenger.name} src={photoOf(challenger)} size="sm" />
               </div>
             </BentoTile>
 
@@ -731,14 +742,13 @@ export default function Home() {
                   <img
                     src={`${BASE}photos/sachin-walk.jpg`}
                     alt="Sachin Tendulkar walking out to bat in Test whites"
-                    className="relative mb-6 h-72 w-full rounded-2xl object-cover object-[center_18%]"
+                    className="relative mb-6 h-80 w-full rounded-2xl object-cover object-top"
                     loading="lazy"
                   />
                   <Badge tone="gold" className="relative self-start">
                     <Crown className="h-3.5 w-3.5" /> Hall of Fame #1
                   </Badge>
-                  <div className="relative mt-8 flex items-center gap-6">
-                    <Avatar name={spotlight.name} src={spotlight.image} size="xl" />
+                  <div className="relative mt-8">
                     <div>
                       <h3 className="font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)]">
                         {spotlight.name}
@@ -783,7 +793,7 @@ export default function Home() {
                     <span className="w-10 shrink-0 font-display text-2xl font-extrabold tabular-nums text-transparent [-webkit-text-stroke:1.2px_rgba(126,200,242,0.65)]">
                       {String(i + 2).padStart(2, '0')}
                     </span>
-                    <Avatar name={legend.name} src={legend.image} size="md" className="shrink-0 transition-transform duration-300 group-hover:scale-105" />
+                    <Avatar name={legend.name} src={photoOf(legend)} size="md" className="shrink-0 transition-transform duration-300 group-hover:scale-105" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-display text-lg font-bold text-[var(--text-primary)] transition-colors group-hover:text-[#7EC8F2]">
                         {legend.name}
@@ -834,7 +844,7 @@ export default function Home() {
           >
             {top.map((legend, i) => (
               <TiltCard key={legend.id} maxTilt={6} className="h-full">
-                <LegendCard legend={{ ...legend, goatScore: legend._goat }} index={i} />
+                <LegendCard legend={{ ...legend, goatScore: legend._goat, image: photoOf(legend) }} index={i} />
               </TiltCard>
             ))}
           </motion.div>
@@ -968,7 +978,9 @@ export default function Home() {
               Real match photography via Wikimedia Commons — Eden Gardens: Indraprakashinfo
               (CC BY-SA 4.0) &amp; Partha Bhaumik (CC BY-SA 2.0) · Kohli: lensbug.chandru
               (CC BY 2.0) · Tendulkar: Pulkit Sinha (CC BY-SA 2.0) · Dharamshala:
-              TheSereneRebel (CC BY-SA 4.0) · MCG: David Chau (CC BY 2.0).
+              TheSereneRebel (CC BY-SA 4.0) · MCG: David Chau (CC BY 2.0) · Kallis:
+              Kolkata Knight Riders (CC BY 3.0) · Sangakkara: Amal316 (CC BY-SA 4.0) ·
+              Lara: Ukexpat (CC BY-SA 3.0) · Ponting: YellowMonkey/Blnguyen (CC BY-SA 4.0).
             </p>
           </div>
         </motion.div>
