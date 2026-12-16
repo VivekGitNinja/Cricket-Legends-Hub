@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.11.0 — 2026-12-16
+
+### Home page rebuilt — "Floodlit Legends"
+
+- **Typography-as-hero** — oversized "LEGENDS / NEVER / RETIRE." display type (solid, outlined, gradient) over a floodlit-stadium backdrop: light beams, pitch trapezoid with crease lines, dot grid and a parallax "1877" watermark
+- **GOAT #1 spotlight trading card** — avatar, nickname, era, animated GOAT score ring, Test/ODI run totals and a direct "Challenge him" compare CTA, with the 3D ball floating behind
+- **Live score above the fold** — the latest match as a full-width scoreboard strip under the hero, plus a count-up stats band (340+ players, 20 countries, 149 years of history)
+- **Reactive bento pavilion** — asymmetric feature grid replacing the uniform card wall; the GOAT Calculator tile embeds the live top-5 score bars, Compare shows the #1 vs #2 avatars, Dream XI shows the eleven dots
+- **Editorial GOAT index** — archival ranked rows (#2–#6) with outlined numerals and animated score bars beside a featured #1 card, replacing the generic podium
+- **Scoreboard match cards** — team rows with mono tabular scores and winner markers; completed classics are no longer labelled "LIVE NOW"
+- **Contrast fix (live-site bug)** — the home page, navbar and footer now pin the dark design tokens locally, so light-system visitors no longer get dark text on dark surfaces; era-names marquee, outlined step numerals, giant record numbers and a stadium CTA band complete the scroll story
+
 ## 2.10.0 — 2026-08-12
 
 ### The hosted site is now fully self-sufficient — every page works on GitHub Pages

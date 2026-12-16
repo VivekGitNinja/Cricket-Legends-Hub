@@ -14,7 +14,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="mt-auto border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)]/60">
+    <footer className="mt-auto border-t border-[var(--border-subtle)] bg-[#050D16] text-[#D9EAF6] [--bg-elevated:#0A1420] [--bg-glass:rgba(165,199,224,0.06)] [--border-subtle:rgba(83,154,193,0.18)] [--border-strong:rgba(165,199,224,0.32)] [--text-primary:#D9EAF6] [--text-secondary:#A5C7E0] [--text-muted:#8AA6BC]">
       <div className="mx-auto max-w-[var(--container)] px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>

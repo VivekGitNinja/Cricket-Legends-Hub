@@ -22,7 +22,7 @@ export default function Navbar() {
   const { resolved, cycleTheme } = useTheme()
 
   return (
-    <header className="sticky top-0 z-[var(--z-header)] border-b border-[var(--border-subtle)] bg-[#020507]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-[var(--z-header)] border-b border-[var(--border-subtle)] bg-[#020507]/85 text-[#D9EAF6] backdrop-blur-xl [--bg-elevated:#0A1420] [--bg-glass:rgba(165,199,224,0.06)] [--border-subtle:rgba(83,154,193,0.18)] [--border-strong:rgba(165,199,224,0.32)] [--text-primary:#D9EAF6] [--text-secondary:#A5C7E0] [--text-muted:#8AA6BC]">
       <div className="mx-auto flex h-16 max-w-[var(--container)] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link to="/" className="group flex items-center gap-2.5">
