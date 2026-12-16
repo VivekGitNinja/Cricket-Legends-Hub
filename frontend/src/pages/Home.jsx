@@ -52,18 +52,6 @@ const PLAYER_PHOTOS = {
 }
 const photoOf = (legend) => PLAYER_PHOTOS[legend.id] || legend.image
 
-const HEADLINE_TICKER = [
-  '340 players · 20 countries · every era',
-  'India — T20 World Champions 2024',
-  'Compare head-to-head with transparent GOAT scoring',
-  'Pick your dream XI and share it',
-]
-
-const buildTicker = (matches) => [
-  ...matches.filter((m) => m.result).map((m) => `${m.teamA} beat ${m.teamB} — ${m.result}`),
-  ...HEADLINE_TICKER,
-]
-
 const ERA_NAMES = [
   'BRADMAN',
   'SACHIN',
@@ -254,7 +242,6 @@ export default function Home() {
   const spotlight = ranked[0]
   const challenger = ranked[1]
   const featuredMatches = MATCHES.slice(0, 3)
-  const [tickerItems, setTickerItems] = useState(() => buildTicker(MATCHES))
   const [liveMatches, setLiveMatches] = useState(featuredMatches)
   const [source, setSource] = useState('local')
   const [newsItems, setNewsItems] = useState([])
@@ -269,8 +256,6 @@ export default function Home() {
         if (normalized.length) {
           setLiveMatches(normalized)
           setSource('api')
-          const items = buildTicker(normalized)
-          if (items.length > HEADLINE_TICKER.length) setTickerItems(items)
         }
       }
     })
@@ -291,21 +276,6 @@ export default function Home() {
     <div className="bg-[#020507] text-[#D9EAF6] [--bg-elevated:#0A1420] [--bg-glass:rgba(165,199,224,0.05)] [--bg-glass-strong:rgba(165,199,224,0.1)] [--border-subtle:rgba(83,154,193,0.18)] [--border-strong:rgba(165,199,224,0.32)] [--border-brand:rgba(83,154,193,0.55)] [--text-primary:#D9EAF6] [--text-secondary:#A5C7E0] [--text-muted:#9DB8CC]">
       <Seo path="/" />
 
-      {/* Live ticker */}
-      <div className="marquee-mask overflow-hidden border-b border-[var(--border-subtle)] bg-[#033051]/40 py-2.5">
-        <div className="flex w-max animate-marquee">
-          {[...tickerItems, ...tickerItems].map((item, i) => (
-            <span
-              key={i}
-              className="flex shrink-0 items-center gap-2.5 whitespace-nowrap pr-10 text-xs font-medium tracking-wide text-[var(--text-secondary)]"
-            >
-              <span className="live-dot h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300" />
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
-
       {/* ============================== HERO — match day ============================== */}
       <section className="relative isolate overflow-hidden bg-black text-white">
         {/* Real photograph: Eden Gardens under lights, IPL night, packed stands */}
@@ -323,7 +293,7 @@ export default function Home() {
           Eden Gardens, Kolkata · Photo: Indraprakashinfo · CC BY-SA 4.0
         </p>
 
-        <Shell className="relative flex min-h-[calc(100svh-9.5rem)] flex-col justify-end pt-10">
+        <Shell className="relative flex min-h-[calc(100svh-5.5rem)] flex-col justify-end pt-10">
           <div className="grid items-end gap-12 lg:grid-cols-[1fr_370px]">
             <motion.div initial="hidden" animate="show" variants={stagger}>
               <motion.p

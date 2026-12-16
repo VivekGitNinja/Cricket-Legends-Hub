@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.14.0 — 2026-12-16
+
+### One Liquid Glass header
+
+- **Both header strips removed** — the red LED score strip and the scrolling headline ticker are gone. Only one header remains
+- **Apple Liquid Glass bar** — a single floating water-glass pill: translucent, backdrop-blurred and saturated, with a specular top edge, glass pill nav with a sliding active capsule, circular glass action buttons, and a glass mobile sheet. Glass stays in the floating control layer only
+- **Real floodlight gold** — the Tailwind amber palette was remapped to sky blue, turning every gold accent blue; restored the true amber palette. Player photo URLs versioned (?v=2) and a tighter Sangakkara face crop
+
 ## 2.13.0 — 2026-12-16
 
 ### Header and footer, rebuilt simple and real
