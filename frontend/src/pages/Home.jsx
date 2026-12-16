@@ -323,12 +323,12 @@ export default function Home() {
           Eden Gardens, Kolkata · Photo: Indraprakashinfo · CC BY-SA 4.0
         </p>
 
-        <Shell className="relative flex min-h-[calc(100svh-6.5rem)] flex-col justify-end pt-16">
+        <Shell className="relative flex min-h-[calc(100svh-9.5rem)] flex-col justify-end pt-10">
           <div className="grid items-end gap-12 lg:grid-cols-[1fr_370px]">
             <motion.div initial="hidden" animate="show" variants={stagger}>
               <motion.p
                 variants={fadeUp}
-                className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-black/55 px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-white backdrop-blur-md"
+                className="inline-flex items-center gap-2.5 border border-white/25 bg-black/55 px-4 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-white backdrop-blur-md"
               >
                 <span className="live-dot h-2 w-2 rounded-full bg-red-500" />
                 Match day · Eden Gardens, Kolkata
@@ -351,13 +351,13 @@ export default function Home() {
               <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-3">
                 <Link
                   to="/legends"
-                  className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-7 py-3.5 font-display text-base font-bold text-black shadow-[0_10px_40px_rgba(251,191,36,0.35)] transition hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
+                  className="inline-flex items-center gap-2 bg-amber-400 px-7 py-3.5 font-display text-base font-bold uppercase tracking-wide text-black transition hover:bg-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200"
                 >
                   Meet the legends <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/live"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-7 py-3.5 font-display text-base font-bold text-white backdrop-blur-md transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="inline-flex items-center gap-2 border border-white/40 bg-black/30 px-7 py-3.5 font-display text-base font-bold uppercase tracking-wide text-white backdrop-blur-sm transition hover:bg-black/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <Play className="h-4 w-4" /> Match centre
                 </Link>
@@ -396,11 +396,11 @@ export default function Home() {
               initial={{ opacity: 0, y: 26 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.75, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-8"
+              className="mt-6"
             >
               <Link
                 to="/matches"
-                className="group flex flex-col overflow-hidden rounded-t-2xl border border-b-0 border-white/20 bg-black/60 backdrop-blur-xl transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:flex-row sm:items-stretch"
+                className="group flex flex-col overflow-hidden border border-b-0 border-white/20 bg-black/60 backdrop-blur-xl transition hover:bg-black/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:flex-row sm:items-stretch"
                 aria-label={`${heroMatch.teamA} versus ${heroMatch.teamB}, ${heroMatch.result || heroState}`}
               >
                 <span className="flex items-center gap-2 bg-red-600 px-5 py-3.5 font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-white">
@@ -980,7 +980,7 @@ export default function Home() {
               (CC BY 2.0) · Tendulkar: Pulkit Sinha (CC BY-SA 2.0) · Dharamshala:
               TheSereneRebel (CC BY-SA 4.0) · MCG: David Chau (CC BY 2.0) · Kallis:
               Kolkata Knight Riders (CC BY 3.0) · Sangakkara: Amal316 (CC BY-SA 4.0) ·
-              Lara: Ukexpat (CC BY-SA 3.0) · Ponting: YellowMonkey/Blnguyen (CC BY-SA 4.0).
+              Lara: Goleo (CC BY 2.0) · Ponting: YellowMonkey/Blnguyen (CC BY-SA 4.0).
             </p>
           </div>
         </motion.div>

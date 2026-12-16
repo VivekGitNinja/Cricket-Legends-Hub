@@ -110,7 +110,7 @@ export default function Navbar() {
                 {({ isActive }) => (
                   <span
                     className={cn(
-                      'flex h-full items-center px-4 font-display text-[13px] font-bold uppercase tracking-[0.14em] transition-colors',
+                      'flex h-full items-center whitespace-nowrap px-4 font-display text-[13px] font-bold uppercase tracking-[0.14em] transition-colors',
                       isActive ? 'text-amber-300' : 'text-white/70 hover:text-white'
                     )}
                   >
@@ -134,11 +134,9 @@ export default function Navbar() {
               type="button"
               onClick={() => setCommandOpen(true)}
               aria-label="Open search"
-              className="flex h-10 items-center gap-2 border border-white/15 px-3 text-white/80 transition hover:border-amber-400/60 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+              className="flex h-10 w-10 items-center justify-center border border-white/15 text-white/80 transition hover:border-amber-400/60 hover:text-amber-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
             >
               <Search className="h-4 w-4" />
-              <span className="hidden text-xs font-semibold xl:block">Search</span>
-              <kbd className="hidden bg-white/10 px-1.5 py-0.5 font-mono text-[10px] xl:block">⌘K</kbd>
             </button>
             <Link
               to="/favorites"
